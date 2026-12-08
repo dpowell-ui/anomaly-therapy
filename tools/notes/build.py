@@ -73,6 +73,10 @@ def render_body(blocks):
             texts = [re.sub(r"^\d+\.\s+", "", line) for line in lines]
             items = "".join(f"<li>{esc(t)}</li>" for t in texts)
             out.append(f"<ol>{items}</ol>")
+        elif all(re.match(r"-\s", line) for line in lines):
+            texts = [re.sub(r"^-\s+", "", line) for line in lines]
+            items = "".join(f"<li>{esc(t)}</li>" for t in texts)
+            out.append(f"<ul>{items}</ul>")
         else:
             out.append(f"<p>{'<br />'.join(esc(line) for line in lines)}</p>")
     out.append(
