@@ -124,6 +124,12 @@
   force = true
 
 [[redirects]]
+  from = "/postpartum-therapy-nashville.html"
+  to = "/postpartum-therapy-nashville"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/thank-you.html"
   to = "/thank-you"
   status = 301
@@ -208,6 +214,11 @@
 [[redirects]]
   from = "/therapy-for-musicians-nashville"
   to = "/therapy-for-musicians-nashville.html"
+  status = 200
+
+[[redirects]]
+  from = "/postpartum-therapy-nashville"
+  to = "/postpartum-therapy-nashville.html"
   status = 200
 
 [[redirects]]
@@ -369,7 +380,7 @@
 
 [[redirects]]
   from = "/perinatal-postpartum-therapy-nashville"
-  to = "/services#perinatal"
+  to = "/postpartum-therapy-nashville"
   status = 301
   force = true
 
