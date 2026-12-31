@@ -1,0 +1,31 @@
+name: Sitemap dates
+
+# After a page changes on main, refresh its <lastmod> in sitemap.xml so Google
+# knows to come back. Commits only when a date actually changes.
+on:
+  push:
+    branches: [main]
+    paths: ["*.html"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap-dates
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 tools/sitemap/update_lastmod.py
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- sitemap.xml && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update sitemap dates" -- sitemap.xml
+          git push origin main
